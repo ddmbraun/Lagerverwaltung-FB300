@@ -1,0 +1,90 @@
+# Lagerverwaltung FB300 - was NICHT nach GitHub darf.
+#
+# ⚠ WICHTIG: Der Export-Knopf in Excel macht "git add -A". Er nimmt also ALLES
+#   mit, was hier nicht ausdruecklich gesperrt ist. Genau so sind am 13.08.2026
+#   der interne Pruefbericht, die Arbeitsanweisung und die komplette Arbeitsmappe
+#   oeffentlich im Netz gelandet - niemand hat sie hochgeladen, das Makro hat sie
+#   eingesammelt. Wer hier eine Regel entfernt, veroeffentlicht beim naechsten
+#   Knopfdruck etwas.
+
+# ── KLARTEXT-LAGERDATEN ─────────────────────────────────────────────────────
+# ⛔ lager.json enthaelt zu ALLEN Artikeln VK **und EK** - daraus laesst sich die
+#   Marge des ganzen Sortiments ablesen. Sie geht seit dem Code-Schloss
+#   VERSCHLUESSELT in die index.html und darf selbst nie wieder hochgeladen
+#   werden. Gepflegt wird sie oertlich; gebaut mit:
+#       node _lager-quelle/lager_bauen.js
+lager.json
+
+# ⛔ Das Einkaufs-Archiv aus den Lieferantenrechnungen. Enthaelt Einkaufspreise
+#   je Artikel und Datum - also noch mehr als lager.json. Geht wie diese
+#   VERSCHLUESSELT in die index.html und darf selbst nie hochgeladen werden.
+einkaeufe.csv
+einkaeufe.json
+
+# ⛔ Preisvergleich fuer MF dach (26.08.2026): echte bezahlte EK-Preise je
+#   Artikel neben dem MF-dach-Kalkulationspreis. Bleibt oertlich.
+Preisvergleich_MFdach.csv
+
+# Zugangscodes, innerer Datenschluessel, Leser und Einkaufs-Archiv
+/_lager-quelle/
+
+# ── DIE ARBEITSMAPPE ────────────────────────────────────────────────────────
+# ⛔ Die .xlsm enthaelt dieselben Daten wie lager.json, nur unverschluesselt.
+#   Sie oeffentlich abzulegen macht das Code-Schloss wertlos.
+*.xlsm
+*.xlsx
+
+# ── SICHERUNGSDATEIEN ───────────────────────────────────────────────────────
+*.bak
+*.bak_*
+*.BACKUP-*
+~$*
+*.tmp
+
+# ── INTERNE DOKUMENTATION ───────────────────────────────────────────────────
+# Grundsatz wie in den PAM-Repos seit 11.08.2026: ALLE .md bleiben oertlich,
+# einzige Ausnahme ist README.md (steht auf der GitHub-Seite ganz oben).
+*.md
+!README.md
+
+# ── HILFSSKRIPTE ────────────────────────────────────────────────────────────
+*.bat
+*.cmd
+*.ps1
+# 16.08.2026 ergaenzt: Die Pruefskripte fuer die VBA-Module (Blockstruktur, erzeugter
+# Blatt-Code, undefinierte Aufrufe, Knopf-Zuordnungen) bleiben oertlich. Sie enthalten
+# zwar keine Kundendaten, gehoeren aber nicht ins oeffentliche Repo.
+*.py
+/_pruefung/
+
+# ── Altbestand / Fremddaten ─────────────────────────────────────────────────
+Backup/
+Backup_*/
+Pruefen bevor loeschen/
+Prüfen bevor löschen/
+# Lieferanten-Preisliste (Fremddaten) und ALLE MF-dach-Exporte (27.08.2026):
+# Frank exportiert Materialdateien aus MF Material hierher - die enthalten
+# Einkaufspreise und duerfen nie hochgeladen werden, egal wie sie heissen.
+# ⛔ 27.08.2026 abends verschaerft auf JEDE .csv/.txt: Der erste echte Export
+#   hiess "mf export neu.csv" (klein, mit Leerzeichen) - das Muster "MF_*.csv"
+#   haette ihn NICHT gesperrt. In diesem Ordner gibt es keine einzige CSV,
+#   die je nach GitHub darf - also pauschal sperren statt Namen raten.
+MF_DACH_MAT.csv
+*.csv
+*.txt
+# ⛔ Datanorm-Dateien (29.08.2026): MF Materials Export/Import-Format, enthaelt
+#   Artikel + Preise. Heisst DATANORM.000/.001... bzw. DATPREIS.* - sperren.
+DATANORM*
+datanorm*
+DATPREIS*
+datpreis*
+# ⛔ UGL-Angebote fuer MF dach enthalten Einkaufspreise und Kundennamen - nie
+#   hochladen. Gesperrt nach Endung, Ordner und Namensmuster Bxxxxxxx.nnn.
+*.ugl
+*.UGL
+*.ugs
+*.UGS
+UGL_Angebot/
+UGL_Probe/
+B[0-9][0-9][0-9][0-9][0-9][0-9][0-9].[0-9][0-9][0-9]
+A[0-9][0-9][0-9][0-9][0-9][0-9][0-9].[0-9][0-9][0-9]

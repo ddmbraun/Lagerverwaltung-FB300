@@ -1650,6 +1650,7 @@ Private Sub ExportLagerJSON(targetDir As String)
     Dim cLag  As Long: cLag = LagerMakros.Spalte_Finden(wsA, "LAGERORT")
     Dim cWG   As Long: cWG = LagerMakros.Spalte_Finden(wsA, "WARENGRUPPE")
     Dim cAttr As Long: cAttr = LagerMakros.Spalte_Finden(wsA, "Attribut")
+    Dim cWE   As Long: cWE = LagerMakros.Spalte_Finden(wsA, "WE-Datum")
     If cArt = 0 Then
         MsgBox "Spalte ARTIKEL nicht gefunden - lager.json NICHT exportiert!", vbExclamation
         Exit Sub
@@ -1676,7 +1677,8 @@ Private Sub ExportLagerJSON(targetDir As String)
                 """einheit"":" & JZelle(wsA, i, cEinh) & "," & _
                 """lagerort"":" & JZelle(wsA, i, cLag) & "," & _
                 """warengruppe"":" & JZelle(wsA, i, cWG) & "," & _
-                """attribut"":" & JZelle(wsA, i, cAttr) & "}"
+                """attribut"":" & JZelle(wsA, i, cAttr) & "," & _
+                """wedatum"":" & JDatum(wsA, i, cWE) & "}"
         End If
     Next i
     json = json & vbLf & "]"
@@ -1699,6 +1701,20 @@ Private Function JEan(ws As Worksheet, zeile As Long, spalte As Long) As String
         JEan = """" & Format(CDbl(r), "0000000000000") & """"
     Else
         JEan = JStr(ws.Cells(zeile, spalte))
+    End If
+End Function
+
+' Datum immer als JJJJ-MM-TT, egal wie Windows das Datum schreibt (19.12.2026).
+' Das Lager-Programm macht daraus "Ladenpreis, Stand <Jahr>".
+' Leer -> leer; steht dort kein Datum, kommt der Text so mit, wie er dasteht.
+Private Function JDatum(ws As Worksheet, zeile As Long, spalte As Long) As String
+    If spalte = 0 Then JDatum = """""": Exit Function
+    Dim r As Variant: r = ws.Cells(zeile, spalte).Value
+    If IsError(r) Then JDatum = """""": Exit Function
+    If IsDate(r) Then
+        JDatum = """" & Format(CDate(r), "yyyy-mm-dd") & """"
+    Else
+        JDatum = JStr(ws.Cells(zeile, spalte))
     End If
 End Function
 
